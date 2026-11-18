@@ -4,6 +4,21 @@ English | [中文版](Changelog)
 
 All notable changes to this project will be documented here.
 
+## [0.4.5] - 2026-11-18
+
+- ✨ **Book ear**: `\banxinSetup{书耳=true}` draws a small box outside the top-left corner of the frame with the current chapter title set vertically (follows `\chapter`), or `书耳=<text>`; position left / right / both; width, height and font size adjustable (fix #87)
+- ✨ **Centred pages**: new body key `horizontal-align = right | center | left` (`横对齐`) and environment `CenteredPage` (`居中页`) for title and part-title pages. Ignored with a warning on fixed-grid guji layouts (fix #175)
+- ✨ **Chinese values**: every choice and boolean key accepts Chinese values, e.g. `对齐=顶`, `页码位置=内侧`, `显示=是`; see [Command Reference](EN:Command-Reference#chinese-values) (fix #85)
+- ✨ **Override warnings**: a warning when keys that override each other are both set: n-char-per-col vs grid-height, n-column vs grid-width, page-columns vs banxin, font size larger than the cell, banxin upper + middle ratio > 1; see [Command Reference](EN:Command-Reference#how-parameters-override-each-other--v045) (fix #195)
+- 📖 **Layout diagrams**: new [Anatomy](EN:Anatomy) page with annotated page elements and parameter diagrams (fix #195)
+- ♻️ **Template setup**: `\gujiSetup` / `\defineGujiTemplate` accept layout keys such as `n-column`, font size and margins; `template=` accepts Chinese template names and an unknown template now warns instead of erroring
+- 🐛 **Judou in jiazhu**: punctuation marks no longer drift off their character when jiazhu sets `n-char-per-col` or `grid-height` (fix #216)
+- 🐛 **Jiazhu in indented paragraphs**: jiazhu with `n-char-per-col` no longer runs past the frame after wrapping (fix #212)
+- 🐛 **Inverted text with border-shape**: `\反白[border-shape=none]` no longer falls back to a whole text box; other fallbacks now warn (fix #210)
+- 🐛 **Split pages**: no more double-width spread between two `正文` blocks
+- 🐛 **Banxin font size**: `\版心设置{font-size=12pt}` no longer aborts; `\LineMark[color=gray]` colours work
+- ♻️ **Cleanup**: dead code removed, duplication extracted, luacheck in CI; output unchanged
+
 ## [0.4.4] - 2026-11-16
 
 - ✨ **Jiazhu characters per column**: `\夹注[n-char-per-col=20]` — a jiazhu sub-column can hold a different number of characters from the main text; cell height = body column height ÷ N; `\夹注设置{n-char-per-col=20}` sets the book-wide default (fix #82)

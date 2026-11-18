@@ -21,6 +21,25 @@ The "Type" column uses these names:
 | **choice** | One of the listed values. | `top` `center` `bottom` |
 | **shortcut** | Sets several related keys at once. | `spacing=5pt` sets `spacing-top` and `spacing-bottom` |
 
+### Chinese values
+
+<sup>v0.4.5+</sup> Every **choice** or **bool** key also accepts Chinese values, equivalent to the English ones, e.g. `对齐=顶`, `单列=左`, `页码位置=内侧`, `显示=是`. Common mappings:
+
+| Chinese value | English value |
+|---------------|---------------|
+| 是、真、开、开启、启用 | `true` |
+| 否、假、关、关闭、禁用 | `false` |
+| 无 | `none` (`false` if the key has no `none`) |
+| 上、顶 / 下、底 | `top` / `bottom` |
+| 左、居左 / 右、居右 / 中、居中 | `left` / `right` / `center` |
+| 两侧 | `both` |
+| 内侧、书脊侧 / 外侧、切口侧 | `inner` / `outer` |
+| 直角 / 八角 | `square` / `octagon` |
+| 大陆 / 台湾 | `mainland` / `taiwan` |
+| 自动 | `auto` |
+
+Traditional forms (`開`, `頂部`, `內側` …) work too. A value the key does not accept is an error.
+
 ---
 
 # Core Package
