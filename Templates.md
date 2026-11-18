@@ -135,6 +135,10 @@
 > \gujiSetup{ template = 窄版 }
 > ```
 
+### 在模板上改参数要注意  <sup>v0.4.5+</sup>
+
+古籍模板（四库全书、红楼梦甲戌本等）都设了 `行数` 和 `每行字数`，格宽、格高由版面算出，所以在模板上直接写 `格高`／`格宽` 不起作用：想要更大的字格，应减小 `每行字数` 或 `行数`；想直接给格高，先设 `每行字数 = 0`。同样，有版心时不要用 `版面行数`，字号也不要大于格高。这些情况编译时都会给出提醒（模板自己设的值不会触发）。完整列表见 [命令索引：参数之间的覆盖关系](https://github.com/open-guji/luatex-cn/wiki/Command-Reference#参数之间的覆盖关系--v045)。
+
 ## 常用配置项
 
 下表默认值是不加载模板时的代码默认值；各模板会覆盖其中一部分。完整参数见 [[命令索引 | Command-Reference]]。
@@ -145,7 +149,7 @@
 | `\contentSetup` | `n-column` | 每半页列数（0 = 自由列宽） | 8 |
 | | `n-char-per-col` | 每列字数（0 = 自动） | 0 |
 | | `font-size` | 字号 | 12pt |
-| | `grid-width`／`grid-height` | 格宽／格高 | 1.5em／1.2em |
+| | `grid-width`／`grid-height` | 格宽／格高（古籍模板里由 `行数`、`每行字数` 算出，直接写不生效） | 1.5em／1.2em |
 | | `line-spacing` | 行距（natural 模式） | `\baselineskip` |
 | | `border` | 显示丝栏 | false |
 | | `border-color` | 丝栏颜色 | black |

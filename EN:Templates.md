@@ -123,6 +123,10 @@ Write the setup commands in the preamble; set the book and chapter titles with `
 > \gujiSetup{ template = narrow }
 > ```
 
+### Changing parameters on top of a template  <sup>v0.4.5+</sup>
+
+The guji templates (四库全书, 红楼梦甲戌本, …) set `n-column` and `n-char-per-col`, so the grid width and height are computed from the page and writing `grid-height` / `grid-width` on top of them has no effect: for larger cells lower `n-char-per-col` or `n-column`; to give the grid height directly, set `n-char-per-col = 0` first. Likewise, do not use `page-columns` when the banxin is on, and keep `font-size` below the grid height. Each of these gives a warning when compiling (values the template itself sets do not). See [Command Reference: how parameters override each other](https://github.com/open-guji/luatex-cn/wiki/EN:Command-Reference#how-parameters-override-each-other--v045) for the full list.
+
 ## Common Settings
 
 Defaults below are the code defaults with no template loaded; templates override some of them. For every key see [[Command Reference | Command-Reference]].
@@ -133,7 +137,7 @@ Defaults below are the code defaults with no template loaded; templates override
 | `\contentSetup` | `n-column` | Columns per half page (0 = free width) | 8 |
 | | `n-char-per-col` | Characters per column (0 = auto) | 0 |
 | | `font-size` | Font size | 12pt |
-| | `grid-width` / `grid-height` | Cell width / height | 1.5em / 1.2em |
+| | `grid-width` / `grid-height` | Cell width / height (computed from `n-column` / `n-char-per-col` in the guji templates; setting them there has no effect) | 1.5em / 1.2em |
 | | `line-spacing` | Line spacing (natural mode) | `\baselineskip` |
 | | `border` | Show column rules | false |
 | | `border-color` | Rule color | black |

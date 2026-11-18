@@ -106,14 +106,14 @@ All layout keys of the body area: grid size, font, columns, borders, layout mode
 
 ![Frame and cells: outer border thickness and separation, padding-top, grid width and height](https://raw.githubusercontent.com/open-guji/luatex-cn/main/资源/wiki-figures/params/frame-en.png)
 
-> With `n-char-per-col` set, the grid height is derived from the available height; the grid width is derived from the available width, `n-column` and `banxin-ratio`. The formulas are at the top right of the figure.
+> With `n-char-per-col` set, the grid height is derived from the available height; the grid width is derived from the available width, `n-column` and `banxin-ratio`. The formulas are at the top right of the figure. `grid-height` / `grid-width` then have no effect; see [How parameters override each other](#how-parameters-override-each-other--v045).
 
 | Key | Simplified | Traditional | Type | Default | Description |
 |-----|-----------|-------------|------|---------|-------------|
 | n-column | 行数 | 行數 | int | 8 | Columns per half page ("行" means a vertical column); 0 = free column width |
 | n-char-per-col | 每行字数 | 每行字數 | int | 0 | Characters per column (0 = auto) |
-| grid-width | 格宽 | 格寬 | dim | 1.5em | Cell width |
-| grid-height | 格高 | 格高 | dim | 1.2em | Cell height |
+| grid-width | 格宽 | 格寬 | dim | 1.5em | Cell width. Computed from the page when `n-column` > 0 (guji classes); this value then has no effect |
+| grid-height | 格高 | 格高 | dim | 1.2em | Cell height. Computed from the page when `n-char-per-col` > 0; this value then has no effect |
 | font-size | 字号 | 字號 | size | 12pt | Body font size |
 | font | 字体 | 字體 | string | _(empty)_ | Body font name |
 | font-features | 字体特性 | 字體特性 | string | _(empty)_ | OpenType features |
@@ -124,7 +124,7 @@ All layout keys of the body area: grid size, font, columns, borders, layout mode
 | layout-mode | 布局模式 | 佈局模式 | choice | grid | `grid` or `natural` |
 | spacing-col | — | — | dim | _(empty)_ | Column spacing (the Chinese `行间距` now means `column-spacing`, below) |
 | line-spacing | 行距 | 行距 | dim | \baselineskip | Line spacing (natural mode) |
-| page-columns | 版面行数 | 版面行數 | string | _(empty)_ | Columns-per-page override |
+| page-columns | 版面行数 | 版面行數 | string | _(empty)_ | Columns per page, width split evenly; overrides `n-column` and leaves no room for the banxin, so use `n-column` when the banxin is on |
 | banxin-ratio | 版心比例 | 版心比例 | string | 0.7 | Banxin width relative to a column (0–1) |
 | border | 边框 | 邊框 | bool | false | Column rules |
 | border-thickness | 边框粗细 | 邊框粗細 | dim | 0.4pt | Rule width |
@@ -208,6 +208,28 @@ Mark the page as an illustration page: column rules are hidden (outer frames kep
 ### `\EndIllustrationPage`  `\恢复丝栏`  `\恢復絲欄`  <sup>v0.3.6+</sup>
 
 End `\插图页` and restore the column rules; usually after `\clearpage`.
+
+### How parameters override each other  <sup>v0.4.5+</sup>
+
+Some parameters override others: set both and one of them silently has no effect, which is when a page looks "deformed". The table lists these combinations, which one wins, and how to use the other one.
+
+| Both set | What happens | To use the other one |
+|---------|--------------|----------------------|
+| `n-char-per-col` > 0 and `grid-height` | grid height = (frame interior height − top/bottom padding) ÷ n-char-per-col; `grid-height` has no effect | set `n-char-per-col = 0` |
+| `n-column` > 0 and `grid-width`, in `ltc-guji` / `ltc-guji-digital` | grid width = content width ÷ (2 × n-column + banxin-ratio); `grid-width` has no effect | change `n-column`, the side margins or `banxin-ratio` |
+| `page-columns` and the banxin | columns per page = page-columns, the width is split evenly and **no room is left for the banxin**: the text runs over it | use `n-column` when the banxin is on; `page-columns` is for layouts without a banxin |
+| `page-columns` and `n-column` (no banxin) | `page-columns` wins, `n-column` has no effect | drop `page-columns` |
+| `font-size` larger than the grid height | characters are taller than their cells and overlap the ones above and below | lower `font-size`, or lower `n-char-per-col` so the cells grow |
+| `banxin-upper-ratio` + `banxin-middle-ratio` > 1 | the lower banxin section has no room; the lower divider and the page number are pushed out of the banxin | keep the sum ≤ 1 (lower ratio = 1 − upper − middle) |
+| `twoside = true` and `margin-left` / `margin-right` | only `margin-inner` / `margin-outer` are read | set `mirror-margins = false`, or set `margin-inner` / `margin-outer` (see [`\pageSetup`](#pagesetup--页面设置--頁面設置)) |
+
+Each combination gives a warning when compiling, for example:
+
+```
+luatex-cn Warning: 格高（grid-height）不生效：每行字数（n-char-per-col）= 21 时格高由版面高度算出（现为 28.00pt）；要用格高请设 n-char-per-col=0 (grid-height is ignored while n-char-per-col > 0; set n-char-per-col=0 to use it).
+```
+
+The warnings are only about **values you set yourself**: values set by the document class or a template (`.cfg`) do not count. The 四库全书 template sets `n-char-per-col = 21`, so writing `\contentSetup{grid-height = 30pt}` on top of it gives the warning above, while a document that uses the template as it is gets none. The banxin-ratio check warns whoever set the values; the font-size check only warns when you set `font-size` or `n-char-per-col` yourself. Each warning appears once per document.
 
 ---
 
@@ -1008,7 +1030,7 @@ The banxin (central fold): fishtails, divider, book title, chapter, page number,
 |-----|-----------|-------------|------|---------|-------------|
 | banxin | 版心 | 版心 | bool | false (on in `ltc-guji`) | Banxin |
 | banxin-upper-ratio | 版心上比 | 版心上比 | string | 0.28 | Upper section (title) ratio (0–1) |
-| banxin-middle-ratio | 版心中比 | 版心中比 | string | 0.56 | Middle section (chapter) ratio (0–1) |
+| banxin-middle-ratio | 版心中比 | 版心中比 | string | 0.56 | Middle section (chapter) ratio (0–1). Upper + middle must be ≤ 1; the rest is the lower section (page number) |
 | banxin-divider | 版心分隔线 | 版心分隔線 | bool | true | Divider lines |
 | upper-yuwei | 上鱼尾 | 上魚尾 | bool | true | Upper fishtail |
 | lower-yuwei | 下鱼尾 | 下魚尾 | bool | true | Lower fishtail |
