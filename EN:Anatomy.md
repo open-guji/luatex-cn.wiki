@@ -40,6 +40,16 @@ Common elements not shown in the figure:
 
 > Variants such as a black mouth (黑口) in the elephant trunk (象鼻) or decorated fishtails do not have dedicated options yet.
 
+## Parameter Diagrams
+
+Where the common geometry options land on a real page. Every dimension is measured from typeset output by a script and checked against the setting, so the figures stay in step with the code.
+
+![Page geometry](https://raw.githubusercontent.com/open-guji/luatex-cn/main/资源/wiki-figures/params/page-en.png)
+
+![Frame and cells](https://raw.githubusercontent.com/open-guji/luatex-cn/main/资源/wiki-figures/params/frame-en.png)
+
+![Centre strip](https://raw.githubusercontent.com/open-guji/luatex-cn/main/资源/wiki-figures/params/banxin-en.png)
+
 ## Further Reading
 
 - Wikipedia: [Thread binding (線裝書, Chinese)](https://zh.wikipedia.org/wiki/線裝書)

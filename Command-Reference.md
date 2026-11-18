@@ -35,6 +35,10 @@
 
 配置页面几何尺寸、边距、筒子页等参数。调用后同步到 Lua 层。
 
+![页面几何：纸宽、纸高与四边距](https://raw.githubusercontent.com/open-guji/luatex-cn/main/资源/wiki-figures/params/page-zh.png)
+
+> 边距量到外边框的外缘。图中数值由脚本从实际排版结果里量出，并校验与参数设定值一致（见仓库 `scripts/build/build_figures.py`）。
+
 | 参数 | 简体 | 繁体 | 类型 | 默认值 | 说明 |
 |------|------|------|------|--------|------|
 | paper-width | 纸宽 | 紙寬 | 度量 | 210mm | 纸张宽度 |
@@ -98,6 +102,10 @@
 
 配置正文区域的所有排版参数：网格尺寸、字体、行列数、边框、布局模式等。
 
+![版框与字格：外边框粗细、外边框间距、上填充、格宽、格高](https://raw.githubusercontent.com/open-guji/luatex-cn/main/资源/wiki-figures/params/frame-zh.png)
+
+> 设了 `每行字数`（n-char-per-col）后，格高由版面高度算出；格宽由版面宽度、`行数` 与 `版心比例` 算出。公式见图右上。
+
 | 参数 | 简体 | 繁体 | 类型 | 默认值 | 说明 |
 |------|------|------|------|--------|------|
 | n-column | 行数 | 行數 | 整数 | 8 | 每半页行数（竖排时"行"即列） |
@@ -119,8 +127,8 @@
 | border | 边框 | 邊框 | 是/否 | false | 是否显示栏线 |
 | border-thickness | 边框粗细 | 邊框粗細 | 度量 | 0.4pt | 栏线粗细 |
 | border-color | 边框色 | 邊框色 | 颜色 | black | 栏线颜色 |
-| padding-top | 上填充 | — | 度量 | 0pt | 栏线上方留白（别名 `column-padding-top`／`栏上填充`） |
-| padding-bottom | 下填充 | — | 度量 | 0pt | 栏线下方留白（别名 `column-padding-bottom`／`栏下填充`） |
+| padding-top | 上填充 | — | 度量 | 0pt | 界栏框顶边与第一个字格之间的留白，算在界栏框之内（别名 `column-padding-top`／`栏上填充`） |
+| padding-bottom | 下填充 | — | 度量 | 0pt | 最后一个字格与界栏框底边之间的留白（别名 `column-padding-bottom`／`栏下填充`） |
 | outer-border | 外边框 | 外邊框 | 是/否 | false | 是否显示外边框 |
 | outer-border-thickness | 外边框粗细 | 外邊框粗細 | 度量 | 1pt | 外边框线宽 |
 | outer-border-sep | 外边框间距 | 外邊框間距 | 度量 | 2pt | 外边框与栏线间距 |
@@ -999,6 +1007,8 @@
 ### `\banxinSetup`  `\版心设置`  `\版心設置`
 
 配置版心参数。版心包含上鱼尾、书名区、分隔线、章节标题区、页码区、下鱼尾、出版商区。
+
+![版心剖面：版心宽、版心上比、版心中比、鱼尾](https://raw.githubusercontent.com/open-guji/luatex-cn/main/资源/wiki-figures/params/banxin-zh.png)
 
 **主参数**:
 

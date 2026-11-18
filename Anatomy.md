@@ -40,6 +40,16 @@
 
 > 象鼻（版心上下端到鱼尾之间）的黑口、花鱼尾等变化，目前还没有专门参数。
 
+## 参数示意图
+
+常用几何参数在实际页面上的位置。图中每个尺寸都由脚本从排版结果里量出，并校验等于参数设定值，所以不会和代码脱节。
+
+![页面几何](https://raw.githubusercontent.com/open-guji/luatex-cn/main/资源/wiki-figures/params/page-zh.png)
+
+![版框与字格](https://raw.githubusercontent.com/open-guji/luatex-cn/main/资源/wiki-figures/params/frame-zh.png)
+
+![版心剖面](https://raw.githubusercontent.com/open-guji/luatex-cn/main/资源/wiki-figures/params/banxin-zh.png)
+
 ## 延伸阅读
 
 - 维基百科：[线装书](https://zh.wikipedia.org/wiki/線裝書)

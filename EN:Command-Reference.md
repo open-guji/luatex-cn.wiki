@@ -37,6 +37,10 @@ The core typesetting engine: page, content area, grid layout, columns, paragraph
 
 Page geometry, margins, split pages and so on; synced to the Lua side when called.
 
+![Page geometry: paper size and the four margins](https://raw.githubusercontent.com/open-guji/luatex-cn/main/资源/wiki-figures/params/page-en.png)
+
+> Margins are measured to the outer edge of the frame. The numbers in the figure are measured from real output by a script and checked against the settings (see `scripts/build/build_figures.py` in the repository).
+
 | Key | Simplified | Traditional | Type | Default | Description |
 |-----|-----------|-------------|------|---------|-------------|
 | paper-width | 纸宽 | 紙寬 | dim | 210mm | Paper width |
@@ -100,6 +104,10 @@ Temporarily change page keys (paper size, margins…); restored at the end of th
 
 All layout keys of the body area: grid size, font, columns, borders, layout mode…
 
+![Frame and cells: outer border thickness and separation, padding-top, grid width and height](https://raw.githubusercontent.com/open-guji/luatex-cn/main/资源/wiki-figures/params/frame-en.png)
+
+> With `n-char-per-col` set, the grid height is derived from the available height; the grid width is derived from the available width, `n-column` and `banxin-ratio`. The formulas are at the top right of the figure.
+
 | Key | Simplified | Traditional | Type | Default | Description |
 |-----|-----------|-------------|------|---------|-------------|
 | n-column | 行数 | 行數 | int | 8 | Columns per half page ("行" means a vertical column); 0 = free column width |
@@ -121,8 +129,8 @@ All layout keys of the body area: grid size, font, columns, borders, layout mode
 | border | 边框 | 邊框 | bool | false | Column rules |
 | border-thickness | 边框粗细 | 邊框粗細 | dim | 0.4pt | Rule width |
 | border-color | 边框色 | 邊框色 | color | black | Rule color |
-| padding-top | 上填充 | — | dim | 0pt | Space above the rules (alias `column-padding-top` / `栏上填充`) |
-| padding-bottom | 下填充 | — | dim | 0pt | Space below the rules (alias `column-padding-bottom` / `栏下填充`) |
+| padding-top | 上填充 | — | dim | 0pt | Space between the top of the ruled box and the first cell, inside the box (alias `column-padding-top` / `栏上填充`) |
+| padding-bottom | 下填充 | — | dim | 0pt | Space between the last cell and the bottom of the ruled box (alias `column-padding-bottom` / `栏下填充`) |
 | outer-border | 外边框 | 外邊框 | bool | false | Outer frame |
 | outer-border-thickness | 外边框粗细 | 外邊框粗細 | dim | 1pt | Outer frame width |
 | outer-border-sep | 外边框间距 | 外邊框間距 | dim | 2pt | Gap between outer frame and rules |
@@ -986,6 +994,8 @@ The banxin (central fold): fishtails, divider, book title, chapter, page number,
 ### `\banxinSetup`  `\版心设置`  `\版心設置`
 
 **Main keys**:
+
+![Centre strip: width, upper and middle ratios, fishtail](https://raw.githubusercontent.com/open-guji/luatex-cn/main/资源/wiki-figures/params/banxin-en.png)
 
 | Key | Simplified | Traditional | Type | Default | Description |
 |-----|-----------|-------------|------|---------|-------------|
