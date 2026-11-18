@@ -25,7 +25,7 @@ Specify the template name in the document class options:
 \documentclass[四库全书彩色]{ltc-guji}
 \documentclass[红楼梦甲戌本]{ltc-guji}
 
-% Or switch in the preamble (use the English name here)
+% Or switch in the preamble (Chinese or English name, v0.4.5+)
 \gujiSetup{ template = HongLouMengJiaXuBen }
 ```
 
@@ -116,7 +116,12 @@ Write the setup commands in the preamble; set the book and chapter titles with `
 \end{document}
 ```
 
-> `\gujiSetup` currently accepts only the `template` key. The `\gujiSetup{book-name=…}` form shown in older versions of this wiki, and packing layout keys into `\defineGujiTemplate`, both fail with an unknown-key error.
+> Since v0.4.5, `\gujiSetup` and `\defineGujiTemplate` accept layout keys besides `template` (`n-column`, `font-size`, `margin-top`, `border`, …). Each key is handed to whichever of `\pageSetup` / `\contentSetup` / `\banxinSetup` knows it; a key none of them knows only gives a warning, not an error. The `\gujiSetup{book-name=…}` form from older versions of this wiki still has no effect (you get that warning).
+>
+> ```latex
+> \defineGujiTemplate{narrow}{ template = default, n-column = 5, font-size = 20pt, margin-top = 100pt }
+> \gujiSetup{ template = narrow }
+> ```
 
 ## Common Settings
 
@@ -124,7 +129,7 @@ Defaults below are the code defaults with no template loaded; templates override
 
 | Command | Parameter | Description | Default |
 |---------|-----------|-------------|---------|
-| `\gujiSetup` | `template` | Template name (English) | — |
+| `\gujiSetup` | `template` | Template name (Chinese or English) | — |
 | `\contentSetup` | `n-column` | Columns per half page (0 = free width) | 8 |
 | | `n-char-per-col` | Characters per column (0 = auto) | 0 |
 | | `font-size` | Font size | 12pt |

@@ -745,13 +745,13 @@
 
 ### `\gujiSetup`  `\古籍设置`  `\古籍設置`
 
-古籍文档类的配置命令，目前只有一个键：
+古籍文档类的配置命令：
 
 | 参数 | 简体 | 繁体 | 类型 | 默认值 | 说明 |
 |------|------|------|------|--------|------|
 | template | — | — | 字符串 | — | 加载预设模板 |
 
-版面参数请用 `\pageSetup`、`\contentSetup`、`\banxinSetup` 等设置。
+除 `template` 外，也可以直接写版面参数（v0.4.5+）：`\gujiSetup{ n-column = 10, margin-top = 80pt }` 会把每个键交给 `\pageSetup`／`\contentSetup`／`\banxinSetup` 中认识它的那个；都不认识的键发警告、不报错。
 
 **内置模板**:
 
@@ -762,11 +762,18 @@
 | HongLouMengJiaXuBen | 红楼梦甲戌本 | 紅樓夢甲戌本 |
 | oushizupu | 欧式族谱 | 歐式族譜 |
 
-中文模板名只在文档类选项中可用，如 `\documentclass[四库全书彩色]{ltc-guji}`；`\gujiSetup{template=…}` 请写英文名。
+中英文模板名在文档类选项和 `\gujiSetup{template=…}` 里都可用（v0.4.5+），如 `\documentclass[四库全书彩色]{ltc-guji}` 或 `\gujiSetup{template=红楼梦甲戌本}`。`ltc-guji-digital` 同样适用，模板不存在时只发警告。
 
 ### `\defineGujiTemplate`  `\定义古籍模板`  `\定義古籍模板`
 
-给 `\gujiSetup` 定义一个模板名。注意：模板体按 `\gujiSetup` 的键解析，目前只认 `template`，写 `n-column` 等内容参数会报未知键。自定义版式请用配置文件（见 [[模板与自定义 | Templates]]）。
+给 `\gujiSetup` 定义一个模板名，模板体按 `\gujiSetup` 的键解析，所以可以写 `template`（在某个模板基础上改）和各种版面参数（v0.4.5+）：
+
+```latex
+\defineGujiTemplate{窄版}{ template = default, n-column = 5, font-size = 20pt, margin-top = 100pt, border = true }
+\gujiSetup{ template = 窄版 }
+```
+
+版式改动较多、要在多个文档间共用时，仍建议用配置文件（见 [[模板与自定义 | Templates]]）。
 
 ---
 

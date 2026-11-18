@@ -735,13 +735,13 @@ Features for classical books: judou, jiazhu, annotations, marginal notes, seals,
 
 ### `\gujiSetup`  `\古籍设置`  `\古籍設置`
 
-Configuration of the guji class; currently one key:
+Configuration of the guji class:
 
 | Key | Simplified | Traditional | Type | Default | Description |
 |-----|-----------|-------------|------|---------|-------------|
 | template | — | — | string | — | Load a template |
 
-Set the layout with `\pageSetup`, `\contentSetup`, `\banxinSetup` and so on.
+Besides `template`, layout keys can be written directly (v0.4.5+): `\gujiSetup{ n-column = 10, margin-top = 80pt }` hands each key to whichever of `\pageSetup` / `\contentSetup` / `\banxinSetup` knows it; a key none of them knows gives a warning, not an error.
 
 **Built-in templates**:
 
@@ -752,11 +752,18 @@ Set the layout with `\pageSetup`, `\contentSetup`, `\banxinSetup` and so on.
 | HongLouMengJiaXuBen | 红楼梦甲戌本 | 紅樓夢甲戌本 |
 | oushizupu | 欧式族谱 | 歐式族譜 |
 
-Chinese template names work only as class options, e.g. `\documentclass[四库全书彩色]{ltc-guji}`; write the English name in `\gujiSetup{template=…}`.
+Chinese and English template names work both as class options and in `\gujiSetup{template=…}` (v0.4.5+), e.g. `\documentclass[四库全书彩色]{ltc-guji}` or `\gujiSetup{template=红楼梦甲戌本}`. The same holds for `ltc-guji-digital`, where an unknown template only gives a warning.
 
 ### `\defineGujiTemplate`  `\定义古籍模板`  `\定義古籍模板`
 
-Define a template name for `\gujiSetup`. Note: the body is parsed with the `\gujiSetup` keys, which currently means only `template`; layout keys such as `n-column` give an unknown-key error. Use a configuration file for custom layouts (see [[Templates | EN:Templates]]).
+Define a template name for `\gujiSetup`. The body is parsed with the `\gujiSetup` keys, so it can hold `template` (to start from another template) and layout keys (v0.4.5+):
+
+```latex
+\defineGujiTemplate{narrow}{ template = default, n-column = 5, font-size = 20pt, margin-top = 100pt, border = true }
+\gujiSetup{ template = narrow }
+```
+
+For larger layouts shared between documents, a configuration file is still the better fit (see [[Templates | EN:Templates]]).
 
 ---
 

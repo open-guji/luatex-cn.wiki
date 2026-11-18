@@ -25,8 +25,8 @@
 \documentclass[四库全书彩色]{ltc-guji}
 \documentclass[红楼梦甲戌本]{ltc-guji}
 
-% 也可以在导言区切换（这里要写英文名）
-\gujiSetup{ template = HongLouMengJiaXuBen }
+% 也可以在导言区切换（中文名、英文名都行，v0.4.5+）
+\gujiSetup{ template = 红楼梦甲戌本 }
 ```
 
 ## 自定义模板
@@ -128,7 +128,12 @@
 \end{document}
 ```
 
-> `\gujiSetup` 目前只认 `template` 一个键；旧版 wiki 里写的 `\gujiSetup{book-name=…}` 和用 `\defineGujiTemplate` 打包版面参数的写法都会报未知键。
+> v0.4.5 起，`\gujiSetup` 和 `\defineGujiTemplate` 里除 `template` 外还可以直接写版面参数（`n-column`、`font-size`、`margin-top`、`border` 等），它们会自动交给 `\pageSetup`／`\contentSetup`／`\banxinSetup` 中认识这个键的那个；三者都不认识的键只发警告、不报错。旧版 wiki 里的 `\gujiSetup{book-name=…}` 仍然无效（会得到这条警告）。
+>
+> ```latex
+> \defineGujiTemplate{窄版}{ template = default, n-column = 5, font-size = 20pt, margin-top = 100pt }
+> \gujiSetup{ template = 窄版 }
+> ```
 
 ## 常用配置项
 
@@ -136,7 +141,7 @@
 
 | 配置命令 | 参数 | 说明 | 默认值 |
 |---------|------|------|-------|
-| `\gujiSetup` | `template` | 模板名称（英文名） | — |
+| `\gujiSetup` | `template` | 模板名称（中文名或英文名） | — |
 | `\contentSetup` | `n-column` | 每半页列数（0 = 自由列宽） | 8 |
 | | `n-char-per-col` | 每列字数（0 = 自动） | 0 |
 | | `font-size` | 字号 | 12pt |
