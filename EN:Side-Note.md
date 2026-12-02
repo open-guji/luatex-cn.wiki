@@ -17,6 +17,16 @@ Main text\\夹注{This is interlinear note content. If it is long, it will autom
 - **Auto-Balancing Algorithm**: The system calculates the remaining space in the current column and splits the note content evenly into right and left sub-columns.
 - **Cross-Column/Page Flow**: When a note doesn't fit in one column, it flows to the next column or page automatically.
 - **Alignment Control**: Supports `left`, `right`, `center`, `inward`, and `outward` (default) alignment modes.
+
+  | Value | Right sub-column | Left sub-column | Effect |
+  |-------|------------------|-----------------|--------|
+  | `outward` (default) | right | left | Each sub-column hugs its outer edge, leaving a gap in the middle |
+  | `inward` | left | right | Both sub-columns move toward the column center, leaving room outside (useful next to a side note) |
+  | `center` | centered | centered | Each centered in its own sub-column |
+  | `left` | left | left | Both flush left |
+  | `right` | right | right | Both flush right |
+
+  Judou marks inside a note follow their character, at its lower right in every alignment (v0.4.6+). With `inward` the two sub-columns are close, so a mark on the right of a character sits in the narrow gap between them; use a smaller note font size or `center` if it feels crowded.
 - **Balance Control (v0.2.6+)**: Use `auto-balance=false` to disable the automatic balancing algorithm. Useful for manual line breaks or replicating specific historical manuscript styles.
 
 ### Jiazhu Configuration

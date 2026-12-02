@@ -117,6 +117,20 @@ Then reference fonts **by filename** in your document:
 > - After `--user` installation, run `luaotfload-tool --update` once if you want to reference fonts by **font name** instead of filename.
 > - Fonts distributed as npm woff2 slices (e.g. Zhuque Fangsong) are downloaded and merged into a single TTF automatically (vertical features preserved); this requires `pip install fonttools brotli`.
 
+## 5. Copying Vertical Text from the PDF  <sup>v0.4.6+</sup>
+
+Chinese fonts are embedded with the vertical encoding (Identity-V) by default, so PDF readers (Chrome, Firefox, VS Code, …) pick up text column by column: copying a column gives one line instead of one character per line. Vertical punctuation (﹁﹂︻︼︵︶ …) copies as the original 「」【】（）.
+
+Rendering is unchanged. To turn the vertical encoding off, use a class option:
+
+```latex
+\documentclass[pdf-vertical=false]{ltc-guji}   % or 竖排编码=否
+\usepackage[pdf-vertical=false]{luatex-cn}     % when using the package
+```
+
+> [!NOTE]
+> Fonts are loaded by the document class, so this switch only works as a class (or package) option, not in the document body. poppler-based readers (Evince, Okular) draw the selection boxes half a character off; that is a reader issue.
+
 ---
 
 👉 Next: [[Correction | EN:Correction]] or [[Features | EN:Features]].

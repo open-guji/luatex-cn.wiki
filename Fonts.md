@@ -106,6 +106,20 @@ python3 scripts/download_fonts.py --all --dest ./fonts
 > - `--user` 安装后如需按**字体名**（而非文件名）引用，再执行一次 `luaotfload-tool --update` 更新字体索引。
 > - 朱雀仿宋等来自 npm woff2 切片的字体，脚本会自动下载并用 fonttools 合并为单个 TTF（竖排特性保留），需要先 `pip install fonttools brotli`。
 
+## 5. 从 PDF 复制竖排文字  <sup>v0.4.6+</sup>
+
+中文字体默认以竖排编码（Identity-V）嵌入 PDF，阅读器（Chrome、Firefox、VS Code 等）按列取字，复制一列得到一行文字，而不是每字一行。竖排标点（﹁﹂︻︼︵︶ 等）复制出来是「」【】（）等原字。
+
+排版效果不受影响。如需关掉竖排编码，在文档类选项里写：
+
+```latex
+\documentclass[pdf-vertical=false]{ltc-guji}   % 或 竖排编码=否
+\usepackage[pdf-vertical=false]{luatex-cn}     % 用宏包时
+```
+
+> [!NOTE]
+> 字体在文档类里就已载入，所以这个开关只能写在文档类（或宏包）选项里，不能在正文里改。Evince、Okular 等基于 poppler 的阅读器选区框会有半字偏移，是阅读器自身的问题。
+
 ---
 
 👉 下一步：查看 [[改字与装饰 | Correction]] 或 [[功能详解 | Features]]。

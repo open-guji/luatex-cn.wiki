@@ -4,6 +4,16 @@ English | [中文版](Changelog)
 
 All notable changes to this project will be documented here.
 
+## [0.4.6] - 2026-12-02
+
+- ✨ **Tab stops**: `\TabStop[N]` (`\制表符`) starts the following content at the next tab stop, so items such as the herbs of a prescription line up across columns; the default distance is the `tab-stop` key (`制表间距`); see [Command Reference](EN:Command-Reference#tabstop--制表符--製表符--v046) (fix #237)
+- ✨ **Copying vertical text**: Chinese fonts are embedded with the vertical encoding, so copying a column gives one line of text; vertical punctuation copies as 「」【】; class option `pdf-vertical=false` turns it off; see [Fonts](EN:Fonts#5-copying-vertical-text-from-the-pdf--v046) (fix #226)
+- 🐛 Judou marks in side notes drawn as question marks (fix #233)
+- 🐛 Judou marks in two-column jiazhu not following `align`; the five alignments are listed under [Jiazhu](EN:Side-Note) (fix #232)
+- 🐛 `\带圈` / `\墨围` borders turning red after a cover page (fix #238)
+- 🐛 In judou mode, punctuation right after a jiazhu drawn on the jiazhu's last character (fix #240)
+- 🐛 Wrong glyph widths recorded in the PDF for scaled banxin fonts
+
 ## [0.4.5] - 2026-11-18
 
 - ✨ **Book ear**: `\banxinSetup{书耳=true}` draws a small box outside the top-left corner of the frame with the current chapter title set vertically (follows `\chapter`), or `书耳=<text>`; position left / right / both; width, height and font size adjustable (fix #87)

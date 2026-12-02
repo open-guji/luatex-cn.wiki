@@ -173,6 +173,7 @@ All layout keys of the body area: grid size, font, columns, borders, layout mode
 | ignore-spaces | 忽略空格 | — | bool | true | Ignore ASCII spaces in the source |
 | indent | 缩进 | 縮進 | int | _(empty)_ | Indent of non-first lines (cells) |
 | first-indent | 首行缩进 | 首行縮進 | int | _(empty)_ | First-line indent (cells) |
+| tab-stop | 制表间距 | 製表間距 | int | 4 | Distance in cells between tab stops when `\TabStop` has no N (v0.4.6+) |
 
 > **Note**: unknown keys are forwarded to the page keys.
 
@@ -183,6 +184,21 @@ Hand text to the grid engine. Syntax: `\Content[keys]{text}`; accepts every cont
 ### `\Space`  `\空格`
 
 Insert N full-width spaces (U+3000). Syntax: `\Space[3]`
+
+### `\TabStop`  `\制表符`  `\製表符`  <sup>v0.4.6+</sup>
+
+Starts the following content at the next tab stop of the column, so items such as the herbs of a prescription line up across columns. Syntax: `\TabStop` or `\TabStop[N]`.
+
+- Tab stops sit every N cells from the paragraph indent. Without N the `tab-stop` key is used (`制表间距`, default 4); change it with `\contentSetup{tab-stop=5}`.
+- Like a typewriter Tab it always jumps to the next stop after the text: an item longer than N cells goes on to the stop after, and an item that exactly fills a stop also moves on one, so two items never run together.
+- Only at the start of a column (already on a stop) nothing moves, so a wrapped item never starts a column with blanks. When no stop is left in the column, the content moves to the next column.
+- Side notes (侧批) are not taken into account.
+
+```latex
+\begin{段落}[indent=1]
+柴胡\夹注{四兩}\制表符[5]龍骨\制表符[5]黄芩\制表符[5]生薑\夹注{切}
+\end{段落}
+```
 
 ### `\MissingChar`  `\缺字`
 
