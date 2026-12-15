@@ -62,7 +62,7 @@ v0.1.5 新增了**字体族**（Font Family）的概念。通过设置字体族�
 `\设置字体族` 还接受**注册表别名**和**字体文件名/路径**，三种规格可混用，字体无需装进系统：
 
 ```latex
-\设置字体族{Jigmo}                      % 别名：自动展开为 Jigmo + Jigmo2 回退链
+\设置字体族{Jigmo}                      % 别名：自动展开为 Jigmo + Jigmo2 + Jigmo3 回退链
 \设置字体族{fonts/MyFont.ttf, TW-Kai}   % 文件路径与字体名混搭
 \设置字体族{TW-Kai, Jigmo2.ttf}         % 裸文件名也可以
 ```
@@ -73,7 +73,7 @@ v0.1.5 新增了**字体族**（Font Family）的概念。通过设置字体族�
 2. **本地文件** → 依次查 `./fonts/`、文档目录、kpse（覆盖 TEXMFHOME 与 OSFONTDIR）；
 3. **都没有** → 报错中断编译，并给出下载脚本的完整命令（见 §4），避免缺字渲染成豆腐块。
 
-系统与本地文件可逐字体混搭——例如系统装了 Jigmo 而本地只有 `Jigmo2.ttf`，别名 `{Jigmo}` 仍能正确组链。目前注册表内置别名：`Jigmo`（Jigmo + Jigmo2）。
+系统与本地文件可逐字体混搭——例如系统装了 Jigmo 而本地只有 `Jigmo2.ttf`，别名 `{Jigmo}` 仍能正确组链。目前注册表内置别名：`Jigmo`（Jigmo + Jigmo2 + Jigmo3，v0.4.7 起含第 3 平面；缺 Jigmo3 时只警告）。逗号列表里的别名也会展开，如 `\设置字体族{TW-Kai, Jigmo}`。
 
 > 对于竖排文档，手动设置字体时，通常无需额外添加竖排特性（`RawFeature={+vert}`），`luatex-cn` 底层通常会自动处理。但在某些极端自定义场景下，你可能需要手动指定 `Renderer=Harfbuzz` 或相关特性。
 

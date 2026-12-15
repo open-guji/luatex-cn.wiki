@@ -10,7 +10,7 @@ The rule kernel lives in `tex/shared/` (the full clreq punctuation table, a one-
 
 > **Prerequisites**
 > - Requires **LuaTeX** (`lualatex`); other engines abort with an error.
-> - **Mutually exclusive with luatexja.** `ctex` loads luatexja under LuaLaTeX; both insert CJK spacing and line-break penalties in the same callbacks, so loading both double-processes every paragraph. The package detects this and errors out. Use one or the other.
+> - **Not together with ctex.sty or luatexja**: they work in the same callbacks. For an existing ctex or luatexja document, add `\RequirePackage{luatex-cn}` before `\documentclass` and luatex-cn takes over the ctex interface; see [Migrating from ctex](EN:CTeX-Migration) <sup>v0.4.7+</sup>.
 > - Declare Chinese fonts through `fontspec` with `Script=CJK` and `Language`. Without them luaotfload starts from `latn/dflt`, whose `locl` substitutes a baseline-hugging Western ellipsis and never upgrades the dash to its full-width Chinese form.
 
 ---

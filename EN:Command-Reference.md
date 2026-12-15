@@ -174,6 +174,7 @@ All layout keys of the body area: grid size, font, columns, borders, layout mode
 | indent | 缩进 | 縮進 | int | _(empty)_ | Indent of non-first lines (cells) |
 | first-indent | 首行缩进 | 首行縮進 | int | _(empty)_ | First-line indent (cells) |
 | tab-stop | 制表间距 | 製表間距 | int | 4 | Distance in cells between tab stops when `\TabStop` has no N (v0.4.6+) |
+| tab-stop-run-on | 制表连排 | 製表連排 | bool | false | An item that exactly fills up to a tab stop stays there; the next item follows directly instead of jumping one stop further (v0.4.7+) |
 
 > **Note**: unknown keys are forwarded to the page keys.
 
@@ -191,6 +192,7 @@ Starts the following content at the next tab stop of the column, so items such a
 
 - Tab stops sit every N cells from the paragraph indent. Without N the `tab-stop` key is used (`制表间距`, default 4); change it with `\contentSetup{tab-stop=5}`.
 - Like a typewriter Tab it always jumps to the next stop after the text: an item longer than N cells goes on to the stop after, and an item that exactly fills a stop also moves on one, so two items never run together.
+- To avoid that blank run (e.g. when notes already separate the items), set `\contentSetup{tab-stop-run-on=true}`: an item that exactly fills its cells stays at the stop it reached and the next item follows directly; shorter or longer items still jump (v0.4.7+).
 - Only at the start of a column (already on a stop) nothing moves, so a wrapped item never starts a column with blanks. When no stop is left in the column, the content moves to the next column.
 - Side notes (侧批) are not taken into account.
 
@@ -350,7 +352,7 @@ Syntax: `\TextFlow[font-size=8pt]{note}`
 
 | Key | Simplified | Traditional | Type | Default | Description |
 |-----|-----------|-------------|------|---------|-------------|
-| only-column | 单列 | 單列 | choice | none | Single sub-column: `none` (two) `right` `left` |
+| only-column | 单列 | 單列 | choice | none | Single sub-column: `none` (two) `right` `left` `center` (whole column, centered, v0.4.7+) |
 | auto-balance | 自动均衡 | 自動均衡 | bool | true | Balance the two sub-columns (also `自动平衡` / `自動平衡`) |
 | font-size | 字号 | 字號 | size | _(empty)_ | Font size |
 | font | 字体 | 字體 | string | _(empty)_ | Font |
@@ -361,7 +363,7 @@ Syntax: `\TextFlow[font-size=8pt]{note}`
 
 ### `\DanHangJiaZhu`  `\单行夹注`  `\單行夾注`
 
-Single-line jiazhu. Syntax: `\DanHangJiaZhu[right]{text}`; the option is `right` (default) or `left`, i.e. only the right or left sub-column.
+Single-line jiazhu. Syntax: `\DanHangJiaZhu[options]{text}`. Position words: `right`/`右` (default, right sub-column only), `left`/`左` (left sub-column only), `center`/`居中` (v0.4.7+, centered in the whole column, as in the Kangping edition of the Shanghan Lun). Any jiazhu key can be added, e.g. `\单行夹注[居中, 字号=14pt]{一云恶风}`, `\单行夹注[left, color=red]{...}`; add `grid-height=15pt` or `n-char-per-col=30` to set the note tighter than the body text.
 
 ### Environment `TextFlowEnv`  `文本流环境`  `文本流環境`
 
@@ -425,6 +427,16 @@ Floating text box; same as `\TextBox[floating=true, …]{text}`, placed with `x`
 ### `\FillTextBox`  `\填充文本框`
 
 Backward-compatible text box: an integer height (old style) or key-value options. See [[Textbox | EN:Textbox]].
+
+### `\InlineImage`  `\行内图`  <sup>v0.4.7+</sup>
+
+`\InlineImage[options]{file}`: places a small image in the grid as if it were one character; it flows with the column and works in main text and interlinear notes (a plain `\includegraphics` is dropped in vertical layout).
+
+| Key | Chinese | Default | Description |
+|-----|---------|---------|-------------|
+| `width` | `宽` | `1em` | Image width (aspect ratio kept) |
+| `height` | `高` | `1em` | Height per cell (aspect ratio kept) |
+| `cells` | `格数` | `1` | Number of cells it occupies |
 
 ### `\反白`  `\inverted`
 
@@ -1238,6 +1250,10 @@ Syntax: `\LineMark[type=wavy, color=red]{text}`
 ### `\ProperNameMark`  `\专名号`  `\專名號`
 
 Proper-name mark (straight). Also `\Underline` `\下划线` `\下劃線`.
+
+### `\PlaceNameMark`  `\地名号`  `\地名號`  <sup>v0.4.7+</sup>
+
+Place-name mark (double straight line), same as `\LineMark[type=double]{…}`. Also `\双线` `\雙線`. Color, line width and offset work as in `\LineMark`.
 
 ### `\BookTitleMark`  `\书名号`  `\書名號`
 

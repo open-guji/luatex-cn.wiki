@@ -42,6 +42,7 @@ Preset commands for marking text according to classical or modern standards.
 | `\专名号` | - | Straight line on the left | Proper names (Person, Place) |
 | `\WavyUnderline` | `\波浪线` | Wavy line on the left | General highlighting |
 | `\书名号` | - | Wavy line on the left | Book/Article titles |
+| `\地名号` | `\PlaceNameMark`, `\双线` | Double straight line on the left <sup>v0.4.7+</sup> | Place names, where person names use a single line |
 
 **Options (`[options]`)**:
 - `color`: Line color (default: `red`).

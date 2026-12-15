@@ -53,7 +53,7 @@ Chinese Alias:
 `\setFontFamily` also accepts **registry aliases** and **font filenames/paths**; all three forms can be mixed, and none requires installing fonts into the system:
 
 ```latex
-\setFontFamily{Jigmo}                      % alias: expands to a Jigmo + Jigmo2 fallback chain
+\setFontFamily{Jigmo}                      % alias: expands to a Jigmo + Jigmo2 + Jigmo3 fallback chain
 \setFontFamily{fonts/MyFont.ttf, TW-Kai}   % file path mixed with a font name
 \setFontFamily{TW-Kai, Jigmo2.ttf}         % bare filenames work too
 ```
@@ -64,7 +64,7 @@ Each font resolves in three steps:
 2. **Local file** → searched in `./fonts/`, the document directory, then kpse (covering TEXMFHOME and OSFONTDIR);
 3. **Not found anywhere** → compilation stops with an error that prints the exact download-script commands (see §4), instead of rendering tofu.
 
-System fonts and local files mix per member — e.g. with Jigmo installed but only `Jigmo2.ttf` on disk, the `{Jigmo}` alias still builds the chain correctly. Built-in aliases so far: `Jigmo` (Jigmo + Jigmo2).
+System fonts and local files mix per member — e.g. with Jigmo installed but only `Jigmo2.ttf` on disk, the `{Jigmo}` alias still builds the chain correctly. Built-in aliases so far: `Jigmo` (Jigmo + Jigmo2 + Jigmo3; Jigmo3, covering plane 3, was added in v0.4.7 and only warns when missing). Aliases inside a comma list expand too, e.g. `\setFontFamily{TW-Kai, Jigmo}`.
 
 To define a named fallback chain for custom usage:
 

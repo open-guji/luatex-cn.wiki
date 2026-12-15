@@ -4,6 +4,21 @@ English | [中文版](Changelog)
 
 All notable changes to this project will be documented here.
 
+## [0.4.7] - 2026-12-15
+
+- ✨ **ctex compatibility**: an existing ctex document compiles with LuaLaTeX after adding `\RequirePackage{luatex-cn}` before `\documentclass`; ctex options, `\ctexset` and font commands keep working; see [Migrating from ctex](EN:CTeX-Migration)
+- ✨ **Single-line jiazhu** can be centered and given its own font size (fix #247)
+- ✨ **Tab-stop run-on**: an item that exactly fills a tab stop no longer skips an extra stop (fix #252)
+- ✨ **Inline images**: `\InlineImage{file}` (`\行内图`) puts a small image in the grid as one character; see [Command Reference](EN:Command-Reference)
+- ✨ **Place-name mark**: `\PlaceNameMark{…}` (`\地名号`) draws a double line; see [Correction](EN:Correction)
+- ✨ The `Jigmo` font alias now includes Jigmo3 (plane 3); aliases inside a font list expand too
+- ♻️ Horizontal: spacing next to inline math, boxes, half-width brackets and Latin punctuation, and paragraph indent, now match ctex
+- 🐛 Judou after a jiazhu had the wrong size; it now hangs on the main-text character before the jiazhu (fix #251)
+- 🐛 Banxin chapter title not updating after `\chapter` / `\章节标记` in the body
+- 🐛 `\抬头[N]` with negative N failed to compile
+- 🐛 Wrong indent when a jiazhu in an elevated column continues to the next column; empty column after an elevated text box
+- 🐛 Digital mode: extra empty column when the first line is exactly full, extra or merged column after `\换半页`, main text overlapping a two-column note after an indent
+
 ## [0.4.6] - 2026-12-02
 
 - ✨ **Tab stops**: `\TabStop[N]` (`\制表符`) starts the following content at the next tab stop, so items such as the herbs of a prescription line up across columns; the default distance is the `tab-stop` key (`制表间距`); see [Command Reference](EN:Command-Reference#tabstop--制表符--製表符--v046) (fix #237)

@@ -10,7 +10,7 @@
 
 > **前置条件**
 > - 必须使用 **LuaTeX**（`lualatex`），其他引擎会直接报错。
-> - 与 **luatexja 互斥**。`ctex` 在 LuaLaTeX 下会自动载入 luatexja，两者都在同一批回调里做 CJK 间距与禁则，同时启用会双重处理，宏包检测到会报错。请只用其中一个。
+> - 不与 ctex.sty、luatexja 同时使用：两者都在同一批回调里做 CJK 间距与禁则。已有 ctex 或 luatexja 文档，在 `\documentclass` 前加一行 `\RequirePackage{luatex-cn}`，由 luatex-cn 接管 ctex 接口，见[从 ctex 迁移](CTeX-Migration) <sup>v0.4.7+</sup>。
 > - 中文字体请用 `fontspec` 显式指定，并写上 `Script=CJK` 与 `Language`。省略时 luaotfload 按 `latn/dflt` 起排，该语言系统的 `locl` 会把省略号替换成贴基线的西文字形，破折号也拿不到满格中文形。
 
 ---
